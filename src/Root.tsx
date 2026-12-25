@@ -1,15 +1,25 @@
 import { Composition, Folder } from "remotion";
+import { BabQashr } from "./compositions/BabQashr";
 import {
   calculateShortMetadata,
   Short,
   shortSchema,
 } from "./compositions/Short";
 import { TemplateGallery } from "./compositions/TemplateGallery";
+import { QASHR_VIDEO } from "./data/qashrTimeline";
 import { theme } from "./theme";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id={QASHR_VIDEO.id}
+        component={BabQashr}
+        width={QASHR_VIDEO.width}
+        height={QASHR_VIDEO.height}
+        fps={QASHR_VIDEO.fps}
+        durationInFrames={QASHR_VIDEO.durationInFrames}
+      />
       <Composition
         id="Short"
         component={Short}
